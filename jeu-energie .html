@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le jeu de l'énergie – Passerelle des Talents</title>
+<meta name="description" content="Un petit jeu de 3 minutes pour découvrir ce qui te donne de l'énergie. Ni test, ni verdict : un point de départ.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#FEFAF4;--sable:#F0DDC9;--sable2:#F7EADC;--terra:#8E4436;--rose:#B25E4E;--beige:#E6D2C0;--txt:#2B2320;--txt2:#574C46}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);font-family:'DM Sans',system-ui,sans-serif;color:var(--txt);line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 60px}
+header{padding:22px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--beige)}
+.brand{font-family:'Playfair Display',serif;font-weight:700;font-size:18px}
+.brand small{display:block;font-family:'DM Sans';font-size:10px;letter-spacing:.15em;color:var(--terra);margin-top:2px}
+.hero{background:var(--sable);border-radius:24px;padding:44px 28px;margin-top:28px;text-align:center}
+.kicker{font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--terra)}
+h1{font-family:'Playfair Display',serif;font-size:clamp(32px,7vw,46px);line-height:1.15;margin:14px 0 0}
+h1 em{color:var(--terra)}
+.hero p{font-size:18px;color:var(--txt2);margin:16px auto 0;max-width:520px}
+.btn{display:inline-block;border:0;cursor:pointer;font:700 17px 'DM Sans',sans-serif;padding:16px 30px;border-radius:12px;background:var(--terra);color:#fff;text-decoration:none;transition:transform .15s, box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(142,68,54,.25)}
+.btn.light{background:#fff;color:var(--terra);border:2px solid var(--terra)}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.bar{height:10px;background:var(--beige);border-radius:10px;overflow:hidden;margin:26px 0 8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--terra));transition:width .35s}
+.count{font-size:15px;color:var(--txt2);text-align:center}
+.count b{color:var(--terra)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:2px solid var(--beige);border-radius:16px;padding:18px 16px;display:flex;gap:14px;align-items:center;cursor:pointer;text-align:left;font:500 16px 'DM Sans',sans-serif;color:var(--txt);transition:all .18s}
+.card .e{font-size:32px;line-height:1}
+.card:hover{border-color:var(--rose);transform:translateY(-2px)}
+.card.on{background:var(--sable);border-color:var(--terra);box-shadow:0 6px 16px rgba(142,68,54,.18);transform:scale(1.02)}
+.card.on::after{content:"✓";margin-left:auto;color:var(--terra);font-weight:700;font-size:20px}
+.center{text-align:center;margin-top:28px}
+#result{display:none}
+.res-title{font-family:'Playfair Display',serif;font-size:clamp(28px,6vw,38px);text-align:center;margin:36px 0 8px}
+.res-sub{text-align:center;color:var(--txt2);font-size:17px;margin:0 0 26px}
+.fam{background:var(--sable2);border-radius:20px;padding:26px 24px;margin-bottom:16px;animation:pop .5s both}
+.fam:nth-child(2){animation-delay:.15s}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.fam h3{margin:0;font-family:'Playfair Display',serif;font-size:26px}
+.fam h3 span{font-size:34px;margin-right:8px;vertical-align:-4px}
+.fam p{margin:8px 0 0;font-size:17px}
+.fam .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:#fff;border:1px solid var(--beige);border-radius:20px;padding:5px 14px;font-size:14px;color:var(--txt2)}
+.meter{margin:24px 0 8px}
+.meter div.row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:15px}
+.meter .lab{width:130px;color:var(--txt2)}
+.meter .track{flex:1;height:12px;background:var(--beige);border-radius:12px;overflow:hidden}
+.meter .track i{display:block;height:100%;width:0;background:var(--rose);border-radius:12px;transition:width .9s .2s}
+.quote{margin:32px 0;padding:26px 0;border-top:2px solid var(--rose);border-bottom:2px solid var(--rose);text-align:center;font-family:'Playfair Display',serif;font-style:italic;font-size:24px;color:var(--terra);line-height:1.4}
+.cta{background:var(--terra);color:#fff;border-radius:22px;padding:34px 26px;text-align:center;margin-top:30px}
+.cta h3{font-family:'Playfair Display',serif;font-size:28px;margin:0}
+.cta p{color:var(--sable2);font-size:17px;margin:12px 0 22px}
+.cta .btn{background:var(--creme);color:var(--terra);margin:6px}
+.note{font-size:14px;color:var(--txt2);text-align:center;margin-top:26px}
+footer{margin-top:40px;font-size:12px;color:var(--txt2);text-align:center}
+footer a{color:var(--terra)}
+.conf{position:fixed;top:-20px;font-size:22px;pointer-events:none;animation:fall 2.4s linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.7}}
+</style></head>
+<body><div class="wrap">
+
+<header><div class="brand">Passerelle des Talents<small>WANDA LAURENT COACHING</small></div><a href="https://www.wandalaurentcoaching.com" style="color:#8E4436;font-size:14px">Mon site</a></header>
+
+<section id="game">
+<div class="hero">
+<div class="kicker">⚡ LE JEU DE L'ÉNERGIE · 3 MINUTES</div>
+<h1>Qu'est-ce qui te donne <em>vraiment</em> de l'énergie ?</h1>
+<p>Choisis les 5 activités dont tu ne te lasses jamais. Pas de bonne ou de mauvaise réponse : juste ce qui te ressemble.</p>
+</div>
+
+<div class="bar"><i id="fill"></i></div>
+<div class="count"><b id="n">0</b> / 5 choisies</div>
+<div class="grid" id="grid"></div>
+<div class="center"><button class="btn" id="go" disabled>Voir mon résultat ✨</button></div>
+<p class="note">Ce jeu n'est ni un test, ni un verdict, ni un diagnostic. C'est un point de départ pour parler de ce qui te plaît.</p>
+</section>
+
+<section id="result">
+<div class="res-title" id="rt">Voilà ce qui ressort 🎉</div>
+<p class="res-sub">Tes deux sources d'énergie qui ressortent le plus aujourd'hui.</p>
+<div id="fams"></div>
+<div class="meter" id="meter"></div>
+<div class="quote">Choisir, ce n'est pas s'enfermer.<br>C'est commencer à se connaître.</div>
+<div class="cta">
+<h3>Et maintenant, on en parle ?</h3>
+<p>Envoie ton résultat à Wanda, ou réserve une séance découverte offerte de 30 minutes. Tu prends la parole en premier, tes parents ensuite. Tu décides, ils te soutiennent.</p>
+<a class="btn" id="mail" href="#">✉️ Envoyer mon résultat</a>
+<a class="btn" href="https://calendly.com/wanda-laurent/seance-decouverte">📅 Réserver l'échange offert</a>
+</div>
+<div class="center"><button class="btn light" id="again">↺ Rejouer</button></div>
+<p class="note">Les pistes sont des idées à explorer, pas des décisions. Ce jeu complète le travail du lycée et ne remplace pas l'avis de ton établissement.</p>
+</section>
+
+<footer>Wanda Laurent Coaching | Passerelle des Talents | wanda.laurent@gmail.com | <a href="https://www.wandalaurentcoaching.com">www.wandalaurentcoaching.com</a></footer>
+</div>
+
+<script>
+var FAM={
+ creer:{e:"🎨",n:"Créer",d:"Tu as besoin d'imaginer et de laisser ta marque.",t:["Design","Communication","Audiovisuel","Architecture","Numérique créatif"]},
+ aider:{e:"🤝",n:"Aider",d:"Tu te sens bien quand tu es utile à quelqu'un.",t:["Santé","Social","Éducation","Accompagnement","Nature et vivant"]},
+ comprendre:{e:"🔬",n:"Comprendre",d:"Tu veux savoir comment ça marche, et pourquoi.",t:["Sciences","Recherche","Informatique","Ingénierie","Données"]},
+ organiser:{e:"🗂️",n:"Organiser",d:"Tu aimes quand les choses tiennent debout.",t:["Gestion","Droit","Finance","Logistique","Conduite de projet"]},
+ entreprendre:{e:"🚀",n:"Entreprendre",d:"Tu as envie de lancer et d'embarquer les autres.",t:["Commerce","Management","Marketing","Événementiel","Création d'entreprise"]},
+ agir:{e:"🔧",n:"Agir",d:"Tu penses avec tes mains et ton corps.",t:["Bâtiment","Industrie","Métiers techniques","Sport","Métiers de terrain"]}
+};
+var ACTS=[
+ ["🎨","Imaginer, dessiner, inventer","creer"],["✍️","Écrire, filmer, composer","creer"],
+ ["👂","Écouter et aider quelqu'un","aider"],["🌱","Prendre soin des autres, des animaux, de la nature","aider"],
+ ["🔬","Chercher pourquoi ça marche","comprendre"],["🧩","Résoudre des énigmes, coder","comprendre"],
+ ["🗂️","Organiser un projet de A à Z","organiser"],["📊","Compter, comparer, optimiser","organiser"],
+ ["🚀","Lancer une idée et embarquer des gens","entreprendre"],["🎤","Parler en public, convaincre","entreprendre"],
+ ["🔧","Construire, réparer, bricoler","agir"],["⚽","Bouger, se dépasser, être dehors","agir"]
+];
+var sel={},MAX=5,grid=document.getElementById('grid'),go=document.getElementById('go');
+ACTS.forEach(function(a,i){
+ var b=document.createElement('button');b.className='card';b.type='button';
+ b.innerHTML='<span class="e">'+a[0]+'</span><span>'+a[1]+'</span>';
+ b.onclick=function(){
+  if(sel[i]){delete sel[i];b.classList.remove('on')}
+  else if(Object.keys(sel).length<MAX){sel[i]=1;b.classList.add('on')}
+  else{b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:220});return}
+  upd()};
+ grid.appendChild(b)});
+function upd(){var c=Object.keys(sel).length;document.getElementById('n').textContent=c;
+ document.getElementById('fill').style.width=(c/MAX*100)+'%';go.disabled=c<MAX}
+function confetti(){var em=['✨','🎉','🌟','💛','🧡'];for(var i=0;i<24;i++){(function(i){setTimeout(function(){var s=document.createElement('span');s.className='conf';s.textContent=em[i%5];s.style.left=Math.random()*100+'vw';document.body.appendChild(s);setTimeout(function(){s.remove()},2500)},i*60)})(i)}}
+go.onclick=function(){
+ var sc={};Object.keys(FAM).forEach(function(k){sc[k]=0});
+ Object.keys(sel).forEach(function(i){sc[ACTS[i][2]]++});
+ var order=Object.keys(FAM).sort(function(a,b){return sc[b]-sc[a]});
+ var top=order.slice(0,2),h='';
+ top.forEach(function(k){var f=FAM[k];h+='<div class="fam"><h3><span>'+f.e+'</span>'+f.n+'</h3><p>'+f.d+'</p><div class="tags">'+f.t.map(function(x){return '<span class="tag">'+x+'</span>'}).join('')+'</div></div>'});
+ document.getElementById('fams').innerHTML=h;
+ var m='';order.forEach(function(k){m+='<div class="row"><span class="lab">'+FAM[k].e+' '+FAM[k].n+'</span><div class="track"><i data-w="'+(sc[k]/MAX*100*2.2)+'"></i></div></div>'});
+ document.getElementById('meter').innerHTML=m;
+ var txt="Bonjour Wanda, j'ai fait le jeu de l'énergie. Mes deux sources d'énergie : "+FAM[top[0]].n+" et "+FAM[top[1]].n+". J'aimerais en parler.";
+ document.getElementById('mail').href='mailto:wanda.laurent@gmail.com?subject='+encodeURIComponent("Mon résultat au jeu de l'énergie")+'&body='+encodeURIComponent(txt);
+ document.getElementById('game').style.display='none';
+ document.getElementById('result').style.display='block';
+ window.scrollTo({top:0,behavior:'smooth'});confetti();
+ setTimeout(function(){document.querySelectorAll('#meter i').forEach(function(i){i.style.width=Math.min(100,i.dataset.w)+'%'})},80)};
+document.getElementById('again').onclick=function(){sel={};document.querySelectorAll('.card').forEach(function(c){c.classList.remove('on')});upd();
+ document.getElementById('result').style.display='none';document.getElementById('game').style.display='block';window.scrollTo({top:0,behavior:'smooth'})};
+</script>
+</body></html>

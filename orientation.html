@@ -49,8 +49,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* Fil rouge marque */
   --nuit:#1B3A85; --nuit2:#244AA0; --or:#E3C063; --or-clair:#F5DE95; --or-fonce:#C9A24B;
   /* Énergie cible jeune (plateforme 2026) */
-  --teal:#12B5A5; --teal-vif:#0FD1BE; --teal-fonce:#0A7D74; --jaune:#FFC93C; --jaune-vif:#FFD75E;
-  --vert:#2EC8A0; --vert-fonce:#1FA085; --bleu-p:#2563EB; --bleu-p-fonce:#1D4ED8;
+  --teal:#3FA796; --teal-vif:#0FD1BE; --teal-fonce:#2B7F72; --jaune:#FFC93C; --jaune-vif:#FFD75E;
+  --vert:#3FA796; --vert-fonce:#1FA085; --bleu-p:#1E40AF; --bleu-p-fonce:#1B2751;
   --menthe-fond:#E4F7F3; --lavande:#EEF1FF;
   --gris:#5A6178; --sub:#5A6178; --mqc:#1B3A85; --qc:#5A6178; --texte:#0B1437; --blanc:#fff; --bordure:#E6E9F5; --fond:#F7F9FC;
 }
@@ -112,7 +112,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.12;letter-
 .cta.teal{background:var(--vert);color:#fff}
 .cta.teal:hover{box-shadow:0 12px 30px rgba(22,181,127,.4)}
 .cta.bleu{background:var(--bleu-p);color:#fff}
-.cta.bleu:hover{box-shadow:0 12px 30px rgba(37,99,235,.4)}
+.cta.bleu:hover{box-shadow:0 12px 30px rgba(30,64,175,.4)}
 .link-light{color:var(--nuit);font-weight:600;text-decoration:none;font-size:1rem;border-bottom:1px solid var(--bordure);padding-bottom:2px}
 
 /* le contenu qui bascule */
@@ -277,6 +277,82 @@ footer{background:var(--nuit);color:#fff;padding:28px 0}
 .photo-card .cap .r{font-size:.78rem;color:#12296B;margin-top:2px}
 
 .brand .logo-img{height:46px;width:auto;display:block}
+
+/* --- Parents & interactivité --- */
+body{font-size:1.08rem}
+.who-q{font-weight:700;color:var(--nuit);font-size:1.15rem;margin-bottom:10px}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:none;border:0;padding:0;max-width:600px;width:100%}
+.switch button{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:3px solid var(--bordure);border-radius:18px;padding:16px;color:var(--nuit);font-size:1.12rem;line-height:1.25}
+.switch button small{display:block;font-weight:500;font-size:.88rem;opacity:.85}
+.switch .who-ico{font-size:1.9rem}
+#btn-parent.active{background:var(--bleu-p);border-color:var(--bleu-p);color:#fff;box-shadow:0 10px 26px rgba(30,64,175,.35)}
+#btn-eleve.active{background:#3FA796;border-color:#3FA796;color:#fff}
+@media(max-width:520px){.switch{grid-template-columns:1fr}}
+.parents{background:var(--lavande)}
+.niv{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.niv button{font:700 1.15rem 'Jost',sans-serif;padding:18px 30px;border-radius:16px;border:2px solid var(--bleu-p);background:#fff;color:var(--bleu-p);cursor:pointer;transition:transform .15s,background .15s}
+.niv button:hover{transform:translateY(-3px)}
+.niv button.active{background:var(--bleu-p);color:#fff}
+.niv-res{display:none;max-width:620px;margin:24px auto 0;background:#fff;border-radius:18px;padding:28px}
+.niv-res.show{display:block;animation:fade .35s ease}
+.niv-res h3{color:var(--nuit);font-size:1.5rem;margin-bottom:8px}.niv-res p{margin-bottom:18px;color:var(--gris)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}.rv.vu{opacity:1;transform:none}
+.fact.price{color:#fff}
+[data-audience="eleve"] .cta{background:#3FA796}
+[data-audience="parent"] h1 .accent{color:#1E40AF}
+[data-audience="eleve"] h1 .accent{color:#3FA796}
+[data-audience="parent"] .fact.price{background:#1E40AF;border-color:#1E40AF}
+#btn-eleve,#btn-eleve.active{background:#3FA796;border-color:#3FA796;color:#fff}
+.switch button.active{outline:3px solid #E3C063;outline-offset:2px}
+body{background:#FFE4B0}
+.hero{background:linear-gradient(160deg,#FFEAB8 0%,#FFD591 55%,#FFC274 100%)}
+.hero::before{display:none}
+.tint,.parents,.temo-sec{background:#FFD99C}
+.xp,.nav{background:#FFF3DA}
+.jeu{text-align:center;background:#FFD99C}
+.jbar{height:12px;max-width:520px;margin:0 auto 24px;background:#fff;border-radius:99px;overflow:hidden}
+.jbar i{display:block;height:100%;width:0;background:#1E40AF;border-radius:99px;transition:width .4s}
+[data-audience="eleve"] .jbar i{background:#3FA796}
+.jbox{max-width:620px;margin:24px auto 0}
+.jbox h3{font-size:1.5rem;color:var(--nuit);margin-bottom:16px}
+.jopt{display:block;width:100%;margin-bottom:12px;padding:18px;font:600 1.1rem 'Jost',sans-serif;background:#fff;color:#1E40AF;border:2px solid #1E40AF;border-radius:16px;cursor:pointer;transition:transform .15s,background .15s,color .15s}
+.jopt:hover,.jopt:active{transform:scale(1.03);background:#1E40AF;color:#fff}
+.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:620px;margin:0 auto;perspective:800px}
+@media(max-width:600px){.cartes{grid-template-columns:1fr 1fr}}
+.carte{min-height:110px;padding:14px;font:600 1.05rem 'Jost',sans-serif;background:#fff;color:#0B1437;border:3px solid #fff;border-radius:18px;cursor:pointer;box-shadow:0 8px 18px rgba(120,70,0,.14);transition:transform .35s,background .25s}
+.carte:hover{transform:translateY(-5px) rotate(-1.5deg)}
+.carte.pris{background:#3FA796;color:#fff;transform:rotateY(360deg) scale(1.04)}
+.jres{max-width:620px;margin:22px auto 0;background:#fff;border-radius:18px;padding:26px;display:none}
+.jres.show,.jbox .jres{display:block;animation:pop .45s ease}
+.jres p{margin:10px 0 18px;color:var(--gris)}
+.redo{display:block;margin:16px auto 0;background:none;border:0;text-decoration:underline;cursor:pointer;color:var(--nuit);font-size:1rem}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.hero-manifesto{background:transparent;border:0;box-shadow:none}
+.photo-card .cap,.photo-card .cap .n,.photo-card .cap .r{color:#fff}
+.cartesp{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:720px;margin:0 auto;align-items:start}
+@media(max-width:600px){.cartesp{grid-template-columns:1fr}}
+.cp{font-family:'Jost',sans-serif;background:#fff;border:3px solid #1E40AF;border-radius:20px;padding:22px 18px;cursor:pointer;text-align:center;color:#0B1437;box-shadow:0 8px 18px rgba(120,70,0,.14);transition:transform .2s,background .2s}
+.cp:hover{transform:translateY(-4px)}
+.cp .t{display:block;font-weight:700;font-size:1.25rem;color:#1E40AF}
+.cp .plus{display:block;margin-top:8px;font-size:.95rem;text-decoration:underline}
+.cp .dos{display:none;text-align:left;font-size:1.05rem;margin-top:8px}
+.cp .dos b{display:block;margin-top:12px;color:#1E40AF}
+.cp.open{background:#EEF2FF}.cp.open .plus{display:none}.cp.open .dos{display:block;animation:pop .35s ease}
+.cpcta{margin-top:24px}
+.offer-recap,.price-box{background:transparent;border:0;box-shadow:none}
+.price-box .free{color:#7A4E00}
+:root{--gris:#1F2540;--sub:#1F2540;--qc:#1F2540}
+.hero-manifesto .slogan{color:#0B1437;font-weight:700}
+.hero-manifesto .philo{color:#0B1437;font-size:1.1rem}
+.hero-manifesto .mq{color:#0B1437;font-weight:600;font-size:1.25rem;border-left-width:5px}
+
+/* cadres de couleur sur les cartes */
+.photo-card,.offer2,.why-card,.temo-card,.cp,.carte,.gc,.jres:not(:empty),.faq-wrap details{border:3px solid #1E40AF !important;}
+.offer2:nth-of-type(3n+2),.why-card:nth-of-type(3n+2),.temo-card:nth-of-type(3n+2),.cp:nth-of-type(3n+2),.carte:nth-of-type(3n+2),.gc:nth-of-type(3n+2),.faq-wrap details:nth-of-type(3n+2){border-color:#3FA796 !important;}
+.offer2:nth-of-type(3n+3),.why-card:nth-of-type(3n+3),.temo-card:nth-of-type(3n+3),.cp:nth-of-type(3n+3),.carte:nth-of-type(3n+3),.gc:nth-of-type(3n+3),.faq-wrap details:nth-of-type(3n+3){border-color:#C9941F !important;}
+.photo-card{border-color:#C9941F !important;}
+.faq-wrap details{border-radius:14px;padding-left:16px;padding-right:16px;margin-bottom:12px;background:#FFF8EA;}
+.carte.pris{border-color:#0B1437 !important;}
 </style>
 </head>
 <body>
@@ -301,45 +377,45 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header class="hero">
   <div class="wrap">
-    <span class="badge2026">✦ Orientation · Édition 2026</span>
+    <span class="badge2026">✦ Orientation · Édition 2027</span>
 
-    <!-- Switch -->
+    <p class="who-q">Qui êtes-vous ?</p>
     <div class="switch" role="tablist" aria-label="Choisir le point de vue">
-      <button id="btn-eleve" class="active" onclick="setAud('eleve')" role="tab">🎓 Je suis l'élève</button>
-      <button id="btn-parent" onclick="setAud('parent')" role="tab">👨‍👩‍👧 Je suis parent</button>
+      <button id="btn-parent" class="active" onclick="setAud('parent');document.getElementById('parents').scrollIntoView({behavior:'smooth'})" role="tab"><span><b>Je suis parent</b><small>J'aide mon lycéen</small></span></button>
+      <button id="btn-eleve" onclick="setAud('eleve');document.getElementById('parents').scrollIntoView({behavior:'smooth'})" role="tab"><span><b>Je suis l'élève</b><small>Je cherche ma voie</small></span></button>
     </div>
 
     <div class="hero-grid">
       <div>
         <!-- Version ÉLÈVE -->
-        <div data-audience="eleve" class="on">
+        <div data-audience="eleve">
           <h1>Trouve ta voie.<br>Construis ton avenir.<br><span class="accent">Avec méthode.</span></h1>
           <p class="lead">Tu ne sais pas encore où tu vas ? C'est normal, et c'est exactement là que je t'aide. En 6 séances, on transforme le flou en un projet clair, choisi, qui te ressemble vraiment. Pas celui de tes parents, pas celui de tes profs : le tien.</p>
           <div class="hero-facts">
-            <span class="fact"><span class="fi">✦</span> 6 séances avec moi</span>
-            <span class="fact"><span class="fi">💻</span> 100 % en visio</span>
-            <span class="fact"><span class="fi">🎮</span> Plateforme dédiée</span>
+            <span class="fact">6 séances avec moi</span>
+            <span class="fact">100 % en visio</span>
+            <span class="fact">Plateforme dédiée</span>
             <span class="fact price">650 € · en 2 fois</span>
           </div>
           <div class="hero-cta">
             <a href="https://calendly.com/wanda-laurent/seance-decouverte" target="_blank" rel="noopener" class="cta">Je réserve ma séance offerte</a>
-            <a href="#quiz" class="link-light">Où j'en suis ? →</a>
+            <a href="#parents" class="link-light">Où j'en suis ? →</a>
           </div>
         </div>
 
         <!-- Version PARENT -->
-        <div data-audience="parent">
+        <div data-audience="parent" class="on">
           <h1>Aidez votre lycéen vers <span class="accent">un choix qui lui ressemble.</span></h1>
           <p class="lead">Du flou « je ne sais pas » à un projet clair et un dossier Parcoursup solide. Un accompagnement individuel de 6 séances, dans un espace neutre en dehors du cercle familial, pour l'aider à choisir sereinement, et à défendre son choix avec confiance.</p>
           <div class="hero-facts">
-            <span class="fact"><span class="fi">✦</span> 6 séances individuelles</span>
-            <span class="fact"><span class="fi">💻</span> 100 % à distance</span>
-            <span class="fact"><span class="fi">📋</span> Suivi jusqu'aux résultats</span>
+            <span class="fact">6 séances individuelles</span>
+            <span class="fact">100 % à distance</span>
+            <span class="fact">Suivi jusqu'aux résultats</span>
             <span class="fact price">650 € · en 2 fois</span>
           </div>
           <div class="hero-cta">
             <a href="https://calendly.com/wanda-laurent/seance-decouverte" target="_blank" rel="noopener" class="cta bleu">Réserver la séance découverte offerte</a>
-            <a href="#quiz" class="link-light">Où en est mon ado ? →</a>
+            <a href="#parents" class="link-light">Où en est mon ado ? →</a>
           </div>
         </div>
       </div>
@@ -359,7 +435,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </header>
 
-<section style="padding:40px 0 0"><div class="wrap"><figure style="max-width:800px;margin:0 auto;text-align:center"><img src="images/orientation-parcoursup-illustration%20(1).jpg" alt="Une coach, une maman et un lycéen construisent ensemble un projet d'orientation : découvrir, choisir, avancer - Orientation Parcoursup" width="1040" height="949" loading="lazy" style="width:100%;height:auto;border-radius:22px;box-shadow:0 10px 30px rgba(45,27,78,.15)"></figure></div></section>
+<!-- Mini-parcours -->
+<section class="jeu" id="parents">
+  <div class="wrap">
+    <div data-audience="parent" class="on">
+      <span class="eyebrow">Espace parents</span>
+      <h2>Comment <span class="it">l'aider ?</span></h2>
+      <p class="sub">Touchez la carte qui ressemble le plus à votre enfant.</p>
+      <div class="cartesp" id="jp"></div>
+      <a class="cta bleu cpcta" target="_blank" rel="noopener" href="https://calendly.com/wanda-laurent/seance-decouverte">En parler ensemble (séance offerte)</a>
+    </div>
+    <div data-audience="eleve">
+      <span class="eyebrow">Espace lycéen</span>
+      <h2>Le défi : <span class="it">choisis 3 cartes</span></h2>
+      <p class="sub">Touche les 3 activités qui te donnent le plus d'énergie.</p>
+      <div class="jbar"><i id="jebar"></i></div>
+      <div class="cartes" id="je"></div>
+      <div class="jres" id="jeres" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+
+
 
 
 
@@ -371,16 +469,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 
-<section class="access">
-<div class="wrap">
-<h2>Explorer les accompagnements</h2>
-<p class="sub">Chaque étape de la vie a sa passerelle. Choisissez la vôtre.</p>
-<div class="access-grid">
-<a href="orientation.html" class="acard current" style="--ac:#2563EB"><span class="ai">🧭</span><span class="an">Orientation</span><span class="ad">Parcoursup & TDAH · Lycéens</span></a>
-<a href="bilan-neuro-atypique.html" class="acard" style="--ac:#9B84C4"><span class="ai">💜</span><span class="an">Bilan neuro-atypique</span><span class="ad">Femmes TDAH</span></a>
-</div>
-</div>
-</section>
+
 
 
 <!-- XP / chiffres -->
@@ -403,7 +492,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li>6 séances de coaching individuelles avec moi</li>
           <li>100 % en distanciel, en visioconférence</li>
           <li>Une plateforme dédiée avec des exercices pour préparer chaque séance</li>
-          <li>Un suivi personnalisé jusqu'aux résultats Parcoursup</li>
+          <li>Un suivi personnalisé et ajusté en fonction des besoins, des blocages et des souhaits, jusqu'aux résultats Parcoursup</li>
         </ul>
       </div>
       <div class="price-box">
@@ -420,8 +509,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <span class="eyebrow">Passerelles des Talents</span>
     <h2>Choisir à 17 ans, <span class="it">ça s'apprend.</span></h2>
-    <p class="sub" data-audience="eleve" style="display:block">Personne ne t'a appris à explorer, comparer et choisir une formation. C'est exactement ce qu'on va faire ensemble. Clique sur ce qui te parle 👇</p>
-    <p class="sub" data-audience="parent">Le système demande à votre enfant de décider avant de s'être connu. Cet accompagnement lui donne la méthode qui manque. Cliquez sur ce qui vous parle 👇</p>
+    <p class="sub" data-audience="eleve">Personne ne t'a appris à explorer, comparer et choisir une formation. C'est exactement ce qu'on va faire ensemble. Clique sur ce qui te parle</p>
+    <p class="sub on" data-audience="parent">Le système demande à votre enfant de décider avant de s'être connu. Cet accompagnement lui donne la méthode qui manque. Cliquez sur ce qui vous parle</p>
   </div>
 </section>
 
@@ -432,7 +521,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="gc" onclick="this.classList.toggle('open')">
         <div class="gc-head">
-          <div class="gc-ico">🧠</div>
+          
           <div><span class="gc-badge">Séance 1–2</span><h3>Découvrir qui tu es vraiment</h3><p>Intérêts, valeurs, forces, avec le RIASEC.</p></div>
           <div class="gc-toggle">+</div>
         </div>
@@ -449,7 +538,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="gc" onclick="this.classList.toggle('open')">
         <div class="gc-head">
-          <div class="gc-ico">🧭</div>
+          
           <div><span class="gc-badge">Séance 3–4</span><h3>Explorer &amp; choisir</h3><p>21 secteurs, 200+ métiers, puis une stratégie.</p></div>
           <div class="gc-toggle">+</div>
         </div>
@@ -465,7 +554,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="gc" onclick="this.classList.toggle('open')">
         <div class="gc-head">
-          <div class="gc-ico">🚀</div>
+          
           <div><span class="gc-badge">Séance 5–6</span><h3>Construire ton dossier</h3><p>Lettres, pitch et plan d'action prêts.</p></div>
           <div class="gc-toggle">+</div>
         </div>
@@ -482,7 +571,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="gc" onclick="this.classList.toggle('open')">
         <div class="gc-head">
-          <div class="gc-ico">💙</div>
+          
           <div><span class="gc-badge">Sur-mesure</span><h3>Profil atypique ? (TDAH)</h3><p>Une approche pensée pour toi.</p></div>
           <div class="gc-toggle">+</div>
         </div>
@@ -502,35 +591,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="eyebrow">Ce que tu repars avec</span>
     <h2>Un livrable concret, <span class="it">pas juste des conseils.</span></h2>
     <div class="pills">
-      <span class="pill"><span class="e">🪪</span>Ta carte d'identité orientation</span>
-      <span class="pill"><span class="e">✉️</span>Tes lettres de motivation</span>
-      <span class="pill"><span class="e">🎤</span>Ton pitch de candidature</span>
-      <span class="pill"><span class="e">🗳️</span>Ta liste de vœux hiérarchisée</span>
-      <span class="pill"><span class="e">📅</span>Ton plan d'action semaine par semaine</span>
-      <span class="pill"><span class="e">🔒</span>Données 100 % privées</span>
-    </div>
-  </div>
-</section>
-
-<!-- Quiz -->
-<section id="quiz">
-  <div class="wrap">
-    <div class="quiz">
-      <h2 data-audience="eleve" style="display:block">Où tu en es, là, maintenant ?</h2>
-      <h2 data-audience="parent">Où en est votre ado, là, maintenant ?</h2>
-      <p class="sub" style="margin-bottom:0">Un clic, je te dis par quoi commencer.</p>
-      <p class="q">Ce qui bloque le plus, c'est…</p>
-      <div class="quiz-opts">
-        <button class="opt" onclick="quiz('choix')">Je ne sais pas quoi choisir</button>
-        <button class="opt" onclick="quiz('method')">Je n'arrive pas à m'organiser</button>
-        <button class="opt" onclick="quiz('conf')">Je me décourage</button>
-        <button class="opt" onclick="quiz('fam')">À la maison, c'est tendu</button>
-      </div>
-      <div class="quiz-result" id="res">
-        <h3 id="rtitle"></h3>
-        <p id="rtext"></p>
-        <a href="https://calendly.com/wanda-laurent/seance-decouverte" target="_blank" rel="noopener" class="cta teal">En parler lors de la séance offerte</a>
-      </div>
+      <span class="pill">Ta carte d'identité orientation</span>
+      <span class="pill">Tes lettres de motivation</span>
+      <span class="pill">Ton pitch de candidature</span>
+      <span class="pill">Ta liste de vœux hiérarchisée</span>
+      <span class="pill">Ton plan d'action semaine par semaine</span>
+      <span class="pill">Données 100 % privées</span>
     </div>
   </div>
 </section>
@@ -564,28 +630,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section style="padding:40px 0 0"><div class="wrap"><figure style="max-width:640px;margin:0 auto;text-align:center"><img src="images/orientation-parcoursup-jeunes%20(1).jpg" alt="Deux lycéens qui cherchent une voie qui leur ressemble - Passerelle des Talents" width="656" height="434" loading="lazy" style="width:100%;height:auto;border-radius:22px;box-shadow:0 10px 30px rgba(45,27,78,.15)"></figure></div></section>
+
 
 <section class="final" id="reserver">
   <div class="wrap">
-    <h2 data-audience="eleve" style="display:block">Prêt·e à trouver ta voie ?</h2>
-    <h2 data-audience="parent">Prêt(e) à débloquer la situation ?</h2>
+    <h2 data-audience="eleve">Prêt·e à trouver ta voie ?</h2>
+    <h2 class="on" data-audience="parent">Prêt(e) à débloquer la situation ?</h2>
     <p>Une séance découverte offerte, sans engagement, pour voir si cet accompagnement est le bon.</p>
     <a href="https://calendly.com/wanda-laurent/seance-decouverte" target="_blank" rel="noopener" class="cta">Réserver la séance découverte offerte</a>
   </div>
 </section>
 
 
-<section class="access">
-<div class="wrap">
-<h2>Un autre moment de vie ?</h2>
-<p class="sub">Le parcours se poursuit, découvrez les autres accompagnements.</p>
-<div class="access-grid">
-<a href="orientation.html" class="acard current" style="--ac:#2563EB"><span class="ai">🧭</span><span class="an">Orientation</span><span class="ad">Parcoursup & TDAH · Lycéens</span></a>
-<a href="bilan-neuro-atypique.html" class="acard" style="--ac:#9B84C4"><span class="ai">💜</span><span class="an">Bilan neuro-atypique</span><span class="ad">Femmes TDAH</span></a>
-</div>
-</div>
-</section>
+
 
 
 <section class="temo-sec">
@@ -596,17 +653,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="temo-grid">
       <div class="temo-card">
-        <p class="temo-text">Coach certifiée ICI, formée aux outils DISC &amp; Driving Forces, pour un accompagnement structuré et personnalisé.</p>
+        <p class="temo-text">Coach certifiée ICI, pour un accompagnement structuré et personnalisé.</p>
         <div class="temo-auth">
           <span class="temo-name">Certification professionnelle</span>
           <span class="temo-role">Coaching &amp; orientation</span>
         </div>
       </div>
       <div class="temo-card">
-        <p class="temo-text">Plus de 180 personnes accompagnées dans leurs transitions et leur orientation, de la seconde aux études supérieures.</p>
+        <p class="temo-text">Mon expérience du bilan de compétences est un plus : je la mets au service de chaque jeune, pour qu'il puisse capitaliser dessus.</p>
         <div class="temo-auth">
-          <span class="temo-name">180+ parcours</span>
-          <span class="temo-role">Lycéens, étudiants &amp; familles</span>
+          <span class="temo-name">Bilan de compétences</span>
+          <span class="temo-role">Une expérience au service des lycéens</span>
         </div>
       </div>
       <div class="temo-card">
@@ -637,18 +694,45 @@ function setAud(a){
   document.getElementById('btn-eleve').classList.toggle('active', a==='eleve');
   document.getElementById('btn-parent').classList.toggle('active', a==='parent');
 }
-var R={
-  choix:["Commence par te connaître","On identifie tes forces et tes centres d'intérêt avec le RIASEC, pour transformer le flou en projet concret."],
-  method:["Commence par la méthode","On structure l'exploration et l'organisation, étape par étape, à un rythme adapté à ton fonctionnement."],
-  conf:["Commence par la confiance","On s'appuie sur tes réussites et on dédramatise les échéances pour relancer la motivation."],
-  fam:["Commence par apaiser le dialogue","Un tiers neutre change tout : la parole se libère quand elle ne s'adresse pas au parent."]
-};
-function quiz(k){
-  document.getElementById('rtitle').textContent=R[k][0];
-  document.getElementById('rtext').textContent=R[k][1];
-  var r=document.getElementById('res');r.classList.add('show');
-  r.scrollIntoView({behavior:'smooth',block:'center'});
+
+if(/profil=eleve/.test(location.search)) setAud('eleve');
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})});
+  document.querySelectorAll('.gc,.tl-item,.pill,.temo-card,.xpc').forEach(function(el){el.classList.add('rv');io.observe(el)});
 }
+var RDV='https://calendly.com/wanda-laurent/seance-decouverte';
+var P=[
+["Il ne sait pas quoi faire","Demandez-lui ce qu'il a aimé faire récemment, sans parler de métier.","Je l'aide à repérer ses forces et à ouvrir des pistes."],
+["Il remet à plus tard","Choisissez ensemble une seule petite action pour la semaine.","Je découpe Parcoursup en étapes courtes et datées."],
+["Il doute de lui","Citez-lui une réussite précise que vous avez vue chez lui.","Je pars de ses réussites pour reconstruire sa confiance."],
+["On se dispute à ce sujet","Fixez un moment court pour en parler, et laissez-le commencer.","Je suis un tiers neutre : sa parole se libère plus facilement."]];
+function parcours(){
+  var z=document.getElementById('jp');
+  P.forEach(function(c){
+    var b=document.createElement('button');b.className='cp';b.setAttribute('aria-expanded','false');
+    b.innerHTML='<span class="t">'+c[0]+'</span><span class="plus">Voir comment l\'aider</span><span class="dos"><b>Vous, à la maison</b>'+c[1]+'<b>Moi, en séance</b>'+c[2]+'</span>';
+    b.onclick=function(){var o=b.classList.toggle('open');b.setAttribute('aria-expanded',o)};
+    z.appendChild(b);
+  });
+}
+var C=[["Réparer, fabriquer","le concret"],["Chercher, comprendre","la curiosité"],["Créer, imaginer","la créativité"],["Aider, écouter","le lien aux autres"],["Convaincre, lancer","l'envie d'entreprendre"],["Organiser, classer","le sens de l'organisation"]];
+var pris=[];
+function cartes(){
+  var z=document.getElementById('je');z.innerHTML='';
+  C.forEach(function(c,i){
+    var b=document.createElement('button');b.className='carte';b.textContent=c[0];
+    b.onclick=function(){
+      var k=pris.indexOf(i);
+      if(k>-1){pris.splice(k,1)}else if(pris.length<3){pris.push(i)}else{return}
+      b.classList.toggle('pris');
+      document.getElementById('jebar').style.width=(pris.length/3*100)+'%';
+      var r=document.getElementById('jeres');r.classList.toggle('show',pris.length===3);
+      if(pris.length===3){r.innerHTML='<h3>Bien joué !</h3><p>Tes trois moteurs du moment : '+pris.map(function(x){return C[x][1]}).join(', ')+'. En séance, on les relie à des métiers et des formations.</p><a class="cta" target="_blank" rel="noopener" href="'+RDV+'">J\'en parle avec Wanda</a><button class="redo" onclick="pris=[];document.getElementById(\'jeres\').classList.remove(\'show\');document.getElementById(\'jebar\').style.width=0;cartes()">Rejouer</button>';}
+    };
+    z.appendChild(b);
+  });
+}
+parcours();cartes();
 </script>
 </body>
 </html>

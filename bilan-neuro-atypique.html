@@ -244,6 +244,39 @@ footer{background:var(--nuit);color:#fff;padding:28px 0}
 .photo-avis .nm{font-size:.74rem;font-weight:700;color:var(--violet-fonce)}
 
 .brand .logo-img{height:46px;width:auto;display:block}
+
+/* jeux et cadres de couleur */
+.ng{text-align:center;padding:52px 0;background:#F3EFFA}
+.ng2{background:#E4F5F1}
+.flips{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:980px;margin:22px auto 0}
+.flip{background:none;border:0;padding:0;height:190px;perspective:900px;cursor:pointer;font:inherit}
+.flip .in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;border-radius:18px;border:3px solid #7B5EA7;background:#fff;color:#2D1B4E;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 10px 22px rgba(45,27,78,.14);font-size:1.02rem;line-height:1.45}
+.flip b{font-size:1.15rem}.flip small{color:#5B4490;text-decoration:underline}
+.flip .ar1{transform:rotateY(180deg);background:#5B4490;color:#fff}
+.flip:nth-child(even) .face{border-color:#3E9E8A}.flip:nth-child(even) .ar1{background:#2E7D6E}
+.flip:hover{transform:translateY(-4px)}
+.nbar{max-width:420px;height:12px;margin:18px auto 6px;background:#fff;border-radius:20px;overflow:hidden}
+.nbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7B5EA7,#3E9E8A);transition:width .4s}
+.ncount{margin:0 0 16px;font-weight:600;color:#2D1B4E}
+.forces{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:860px;margin:0 auto}
+.force{min-height:96px;padding:12px;font:600 1.05rem 'Jost',sans-serif;color:#2D1B4E;background:#fff;border:3px solid #7B5EA7;border-radius:18px;cursor:pointer;transition:transform .25s,background .25s}
+.force:nth-child(3n+2){border-color:#3E9E8A}.force:nth-child(3n){border-color:#C9A24B}
+.force:hover:not(:disabled){transform:translateY(-4px) rotate(-1.5deg)}
+.force.on{background:#5B4490;border-color:#2D1B4E;color:#fff;transform:scale(1.05)}
+.force:disabled{opacity:.45;cursor:default}
+.nres{display:none;max-width:620px;margin:24px auto 0;background:#fff;border:3px solid #C9A24B;border-radius:20px;padding:24px}
+.nres.show{display:block}
+.nres ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.nres li{background:#E4F5F1;border:2px solid #3E9E8A;border-radius:30px;padding:8px 16px;font-weight:600}
+.again{display:block;margin:14px auto 0;background:none;border:0;text-decoration:underline;cursor:pointer;color:#5B4490;font:inherit}
+.photo-card,.gc,.temo-card,.faq-wrap details{border:3px solid #7B5EA7 !important}
+.gc:nth-of-type(even),.temo-card:nth-of-type(even),.faq-wrap details:nth-of-type(even){border-color:#3E9E8A !important}
+.photo-card{border-color:#C9A24B !important}
+.faq-wrap details{border-radius:14px;padding-left:16px;padding-right:16px;margin-bottom:12px;background:#fff}
+@media(max-width:820px){.flips,.forces{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.flip .in,.force{transition:none}}
 </style>
 </head>
 <body>
@@ -316,13 +349,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 
+<section class="ng" id="quiz">
+  <div class="wrap">
+    <span class="eyebrow">À vous de jouer</span>
+    <h2>Retournez la carte <span class="it">qui vous parle.</span></h2>
+    <p class="sub">Au dos : une première piste.</p>
+    <div class="flips" id="flips"></div>
+  </div>
+</section>
+
+<section class="ng ng2">
+  <div class="wrap">
+    <span class="eyebrow">Le défi</span>
+    <h2>Choisissez <span class="it">3 forces.</span></h2>
+    <p class="sub">Celles qui vous ressemblent le plus.</p>
+    <div class="nbar" aria-hidden="true"><i id="nbar"></i></div>
+    <p class="ncount" id="ncount" aria-live="polite">0 sur 3</p>
+    <div class="forces" id="forces"></div>
+    <div class="nres" id="nres" aria-live="polite"></div>
+  </div>
+</section>
+
 <section class="access">
 <div class="wrap">
 <h2>Explorer les accompagnements</h2>
 <p class="sub">Chaque étape de la vie a sa passerelle. Choisissez la vôtre.</p>
 <div class="access-grid">
-<a href="orientation.html" class="acard" style="--ac:#2563EB"><span class="ai">🧭</span><span class="an">Orientation</span><span class="ad">Parcoursup & TDAH · Lycéens</span></a>
-<a href="bilan-neuro-atypique.html" class="acard current" style="--ac:#9B84C4"><span class="ai">💜</span><span class="an">Bilan neuro-atypique</span><span class="ad">TDAH et hypersensibilité</span></a>
+<a href="orientation.html" class="acard" style="--ac:#2563EB"><span class="an">Orientation</span><span class="ad">Parcoursup & TDAH · Lycéens</span></a>
+<a href="bilan-neuro-atypique.html" class="acard current" style="--ac:#9B84C4"><span class="an">Bilan neuro-atypique</span><span class="ad">TDAH et hypersensibilité</span></a>
 </div>
 </div>
 </section>
@@ -341,7 +395,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <span class="eyebrow">Passerelle des Talents</span>
     <h2>Et si vous arrêtiez de <span class="it">lutter contre vous-même ?</span></h2>
-    <p class="sub">Fonctionner autrement, ce n'est pas un problème à corriger. C'est un mode d'emploi à comprendre. Cliquez sur ce qui vous parle 💜</p>
+    <p class="sub">Fonctionner autrement, ce n'est pas un problème à corriger. C'est un mode d'emploi à comprendre. Cliquez sur ce qui vous parle.</p>
   </div>
 </section>
 
@@ -351,7 +405,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="gc" onclick="this.classList.toggle('open')">
         <div class="gc-head">
-          <div class="gc-ico">💜</div>
           <div><span class="gc-badge">Situations fréquentes</span><h3>Le décalage permanent</h3><p>L'impression de ne jamais être tout à fait à votre place.</p></div>
           <div class="gc-toggle">+</div>
         </div>
@@ -368,7 +421,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="gc" onclick="this.classList.toggle('open')">
         <div class="gc-head">
-          <div class="gc-ico">🌱</div>
           <div><span class="gc-badge">L'approche</span><h3>Une méthode adaptée à vous</h3><p>Avec votre fonctionnement, pas contre lui.</p></div>
           <div class="gc-toggle">+</div>
         </div>
@@ -384,7 +436,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="gc" onclick="this.classList.toggle('open')">
         <div class="gc-head">
-          <div class="gc-ico">🗺️</div>
           <div><span class="gc-badge">Le parcours</span><h3>Comment ça se déroule</h3><p>8 séances, en 3 temps, à votre rythme.</p></div>
           <div class="gc-toggle">+</div>
         </div>
@@ -400,7 +451,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="gc" onclick="this.classList.toggle('open')">
         <div class="gc-head">
-          <div class="gc-ico">🤝</div>
           <div><span class="gc-badge">Pourquoi moi</span><h3>Une coach concernée</h3><p>Je sais de l'intérieur de quoi il s'agit.</p></div>
           <div class="gc-toggle">+</div>
         </div>
@@ -419,35 +469,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="eyebrow">Ce que vous repartez avec</span>
     <h2>Un projet à vous, <span class="it">enfin aligné.</span></h2>
     <div class="pills">
-      <span class="pill"><span class="e">✨</span>Vos forces singulières identifiées</span>
-      <span class="pill"><span class="e">🧭</span>Un projet professionnel aligné</span>
-      <span class="pill"><span class="e">🔋</span>Des outils énergie &amp; attention</span>
-      <span class="pill"><span class="e">📄</span>Une synthèse écrite personnalisée</span>
-      <span class="pill"><span class="e">💚</span>Un regard neuf et bienveillant sur vous</span>
+      <span class="pill">Vos forces singulières identifiées</span>
+      <span class="pill">Un projet professionnel aligné</span>
+      <span class="pill">Des outils énergie &amp; attention</span>
+      <span class="pill">Une synthèse écrite personnalisée</span>
+      <span class="pill">Un regard neuf et bienveillant sur vous</span>
     </div>
   </div>
 </section>
 
-<section id="quiz">
-  <div class="wrap">
-    <div class="quiz">
-      <h2>Par où commencer ?</h2>
-      <p class="sub" style="margin-bottom:0">Un clic, je vous dis par où commencer.</p>
-      <p class="q">Aujourd'hui, ce qui compte le plus pour vous, c'est…</p>
-      <div class="quiz-opts">
-        <button class="opt" onclick="quiz('place')">Je ne me sens pas à ma place</button>
-        <button class="opt" onclick="quiz('energie')">Je m'épuise à tenir le rythme</button>
-        <button class="opt" onclick="quiz('sens')">Je cherche du sens</button>
-        <button class="opt" onclick="quiz('confiance')">J'ai perdu confiance en moi</button>
-      </div>
-      <div class="quiz-result" id="res">
-        <h3 id="rtitle"></h3>
-        <p id="rtext"></p>
-        <a href="https://calendly.com/wanda-laurent/seance-decouverte" target="_blank" rel="noopener" class="cta violet">En parler lors de l'échange offert</a>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <section class="center" style="padding-top:20px">
   <div class="wrap">
@@ -489,8 +520,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <h2>Un autre moment de vie ?</h2>
 <p class="sub">Le parcours se poursuit, découvrez les autres accompagnements.</p>
 <div class="access-grid">
-<a href="orientation.html" class="acard" style="--ac:#2563EB"><span class="ai">🧭</span><span class="an">Orientation</span><span class="ad">Parcoursup & TDAH · Lycéens</span></a>
-<a href="bilan-neuro-atypique.html" class="acard current" style="--ac:#9B84C4"><span class="ai">💜</span><span class="an">Bilan neuro-atypique</span><span class="ad">TDAH et hypersensibilité</span></a>
+<a href="orientation.html" class="acard" style="--ac:#2563EB"><span class="an">Orientation</span><span class="ad">Parcoursup & TDAH · Lycéens</span></a>
+<a href="bilan-neuro-atypique.html" class="acard current" style="--ac:#9B84C4"><span class="an">Bilan neuro-atypique</span><span class="ad">TDAH et hypersensibilité</span></a>
 </div>
 </div>
 </section>
@@ -549,18 +580,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <script>
-var R={
-  place:["Commençons par votre juste place","On identifie l'environnement et le cadre qui correspondent vraiment à votre fonctionnement, pour ne plus avoir à vous contorsionner."],
-  energie:["Commençons par votre énergie","On met en place des outils concrets pour composer avec vos pics et vos creux, au lieu de vous épuiser à suivre un rythme qui n'est pas le vôtre."],
-  sens:["Commençons par le sens","On relie vos valeurs profondes à un projet concret, pour retrouver une direction qui vous porte."],
-  confiance:["Commençons par la confiance","On s'appuie sur vos forces réelles pour reconstruire une image de vous plus juste et plus solide."]
-};
-function quiz(k){
-  document.getElementById('rtitle').textContent=R[k][0];
-  document.getElementById('rtext').textContent=R[k][1];
-  var r=document.getElementById('res');r.classList.add('show');
-  r.scrollIntoView({behavior:'smooth',block:'center'});
-}
+(function(){
+  var F=[["J'ai trop d'idées à la fois","On les pose à plat, puis on en choisit une à tester en premier."],
+         ["Je remets à plus tard","On découpe en micro-étapes, avec un premier pas très court."],
+         ["Je m'épuise à tenir le rythme","On repère vos pics et vos creux, et on organise le travail autour."],
+         ["Je ne me sens pas à ma place","On identifie le cadre de travail qui respecte votre fonctionnement."]];
+  var z=document.getElementById('flips');
+  F.forEach(function(c){
+    var b=document.createElement('button');b.type='button';b.className='flip';b.setAttribute('aria-pressed','false');
+    b.innerHTML='<span class="in"><span class="face av1"><b></b><small>Retourner</small></span><span class="face ar1" aria-hidden="true"></span></span>';
+    b.querySelector('b').textContent=c[0];b.querySelector('.ar1').textContent=c[1];
+    b.onclick=function(){var on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);
+      b.querySelector('.av1').setAttribute('aria-hidden',on);b.querySelector('.ar1').setAttribute('aria-hidden',!on);};
+    z.appendChild(b);
+  });
+  var S=["Relier les idées","Me passionner à fond","Réagir vite dans l'urgence","Sentir les ambiances","Imaginer autrement","Oser essayer","Écouter et aider","Creuser jusqu'à comprendre"];
+  var g=document.getElementById('forces'),pick=[],res=document.getElementById('nres');
+  function draw(){
+    document.getElementById('nbar').style.width=(pick.length/3*100)+'%';
+    document.getElementById('ncount').textContent=pick.length+' sur 3';
+    [].forEach.call(g.children,function(b){var on=pick.indexOf(b.textContent)>-1;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.disabled=!on&&pick.length===3;});
+    res.innerHTML='';res.classList.remove('show');
+    if(pick.length<3)return;
+    res.innerHTML='<h3>Vos 3 points d\'appui</h3><ul></ul><p>Pendant le bilan, on part de ces forces pour construire un projet qui vous ressemble.</p><a class="cta violet" target="_blank" rel="noopener" href="https://calendly.com/wanda-laurent/seance-decouverte">En parler lors de l\'échange offert</a><button type="button" class="again">Recommencer</button>';
+    pick.forEach(function(p){var l=document.createElement('li');l.textContent=p;res.querySelector('ul').appendChild(l);});
+    res.querySelector('.again').onclick=function(){pick=[];draw();};
+    res.classList.add('show');res.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  S.forEach(function(s){var b=document.createElement('button');b.type='button';b.className='force';b.textContent=s;
+    b.onclick=function(){var i=pick.indexOf(s);if(i>-1)pick.splice(i,1);else if(pick.length<3)pick.push(s);draw();};g.appendChild(b);});
+  draw();
+})();
 </script>
 </body>
 </html>
